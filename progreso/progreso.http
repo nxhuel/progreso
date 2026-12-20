@@ -1,0 +1,48 @@
+@host = http://localhost:5041
+
+### Listar (filtros opcionales: finalizado, pagina, tamanioPagina)
+GET {{host}}/api/tareas?pagina=1&tamanioPagina=20
+
+### Listar solo pendientes
+GET {{host}}/api/tareas?finalizado=false
+
+### Obtener por id
+GET {{host}}/api/tareas/1
+
+### Crear
+POST {{host}}/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Repasar ADO.NET",
+  "descripcion": "SqlCommand + SqlParameter"
+}
+
+### Prueba de inyección: se guarda como texto literal, no se ejecuta
+POST {{host}}/api/tareas
+Content-Type: application/json
+
+{
+  "titulo": "'; DROP TABLE tarea; --"
+}
+
+### Actualizar completa
+PUT {{host}}/api/tareas/1
+Content-Type: application/json
+
+{
+  "titulo": "Repasar ADO.NET a fondo",
+  "descripcion": "Con transacciones",
+  "finalizado": false
+}
+
+### Finalizar / reabrir
+PATCH {{host}}/api/tareas/1/estado
+Content-Type: application/json
+
+{
+  "finalizado": true
+}
+
+### Eliminar
+DELETE {{host}}/api/tareas/1
